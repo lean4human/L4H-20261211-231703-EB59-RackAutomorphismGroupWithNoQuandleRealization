@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The group and the carriers of racks and quandles may be finite or infinite.",
+      "id": "carrier-and-structures",
+      "lean_fragment": "  ∃ (G : Carrier) (groupStructure : Group G),\n    letI : Group G := groupStructure\n    (∃ (X : Carrier) (r : Rack X), Nonempty (G ≃* fullAut X r.toShelf)) ∧\n      (¬ ∃ (Y : Carrier) (q : Quandle Y), Nonempty (G ≃* fullAut Y q.toRack.toShelf))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A rack is a set $X$ equipped with a binary operation $\\triangleleft$. For each $z\\in X$, the right translation $x\\mapsto x\\triangleleft z$ is bijective and satisfies\n$$(x\\triangleleft y)\\triangleleft z=(x\\triangleleft z)\\triangleleft(y\\triangleleft z)\\qquad\\text{for all }x,y\\in X.$$",
+      "id": "rack-axioms",
+      "lean_fragment": "    (∃ (X : Carrier) (r : Rack X), Nonempty (G ≃* fullAut X r.toShelf)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A quandle is a rack that also satisfies $x\\triangleleft x=x$ for every $x\\in X$.",
+      "id": "quandle-idempotence",
+      "lean_fragment": "      (¬ ∃ (Y : Carrier) (q : Quandle Y), Nonempty (G ≃* fullAut Y q.toRack.toShelf))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For either structure, $\\operatorname{Aut}(X)$ is the full group under composition of bijections $f\\colon X\\to X$ satisfying $f(x\\triangleleft y)=f(x)\\triangleleft f(y)$ for all $x,y\\in X$. The isomorphisms in the question are group isomorphisms.",
+      "id": "full-automorphism-group",
+      "lean_fragment": "  let fullAut (X : Carrier) (shelfStructure : Shelf X) : Subgroup (Equiv.Perm X) :=\n    letI : Shelf X := shelfStructure\n    {\n      carrier := { f | ∀ x y, f (Shelf.act x y) = Shelf.act (f x) (f y) }\n      one_mem' := fun _ _ => rfl\n      mul_mem' {f g} hf hg := fun x y => by\n        change f (g (Shelf.act x y)) = Shelf.act (f (g x)) (f (g y))\n        rw [show g (Shelf.act x y) = Shelf.act (g x) (g y) from hg x y,\n          show f (Shelf.act (g x) (g y)) = _ from hf (g x) (g y)]\n      inv_mem' {f} hf := fun x y => f.injective <| by\n        change f (f.symm (Shelf.act x y)) = f (Shelf.act (f.symm x) (f.symm y))\n        rw [hf, f.apply_symm_apply, f.apply_symm_apply, f.apply_symm_apply]\n    }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a group $G$ and a rack $X$ such that $G \\cong \\operatorname{Aut}(X)$ and, for every quandle $Y$, $G \\not\\cong \\operatorname{Aut}(Y)$?",
+      "id": "same-group-separation",
+      "lean_fragment": "  ∃ (G : Carrier) (groupStructure : Group G),\n    letI : Group G := groupStructure\n    (∃ (X : Carrier) (r : Rack X), Nonempty (G ≃* fullAut X r.toShelf)) ∧\n      (¬ ∃ (Y : Carrier) (q : Quandle Y), Nonempty (G ≃* fullAut Y q.toRack.toShelf))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-97ef482973ff68020b6d6f92ee8f54f1033eab68",
+  "reading": {
+    "en": {
+      "contribution": "The formalization expresses the two realization requirements for the same group and specifies the full group of bijections preserving the operation.",
+      "credit": "Gigel Militaru posed Question Four on page sixteen of the first version of Which groups are automorphism groups of racks? Section One gives the definitions used in the statement.",
+      "motivation": "Every quandle gives a rack with the same full automorphism group. This question asks whether there is a group that can occur for a rack but has no quandle realization, with finite and infinite carriers allowed.",
+      "statement": "Does there exist a group $G$ and a rack $X$ such that $G \\cong \\operatorname{Aut}(X)$ and, for every quandle $Y$, $G \\not\\cong \\operatorname{Aut}(Y)$?",
+      "title": "Militaru’s Question Four on full rack and quandle automorphism groups"
+    },
+    "zh": {
+      "contribution": "形式化使用同一个群表达 rack 实现的存在性与 quandle 实现的排除，并明确采用所有保持运算的双射在复合下组成的全自同构群。",
+      "credit": "Gigel Militaru 在《哪些群是 rack 的自同构群？》第一版预印本第十六页提出第四问。同篇论文第一节给出此处所用定义。",
+      "motivation": "每个 quandle 的底层 rack 都保有同一个全自同构群。第四问考察是否有群可由 rack 实现，却无法由任何 quandle 实现，两类载体均可为有限或无限。",
+      "statement": "是否存在一个群 $G$ 和一个 rack $X$，使得 $G\\cong\\operatorname{Aut}(X)$，并且对每个 quandle $Y$ 都有 $G\\not\\cong\\operatorname{Aut}(Y)$？",
+      "title": "Militaru 关于 rack 与 quandle 全自同构群的第四问"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-231703-EB59-RackAutomorphismGroupWithNoQuandleRealization",
+  "review_scope": {
+    "boundary_cases": "The singleton quandle provides a realization of the trivial group. An empty carrier yields the same trivial automorphism group and cannot yield a group witnessing separation.",
+    "correspondence": {
+      "conclusion": "The rack realization and the quandle exclusion hold for one group with one group structure. The target registers the affirmative existence question.",
+      "correspondence": "Lean reverses the operands of the right operation when it uses Shelf.act. Explicit structure binders and the operation-preserving permutation subgroup give the realization and exclusion in the paper.",
+      "definitions": "Pages four and five define racks by bijective right translations and right self-distributivity, and define quandles by adding idempotence. The automorphism group consists of all operation-preserving bijections.",
+      "hypotheses": "The witness may be any group, and the structures are quantified without a finiteness or trivial-center condition. Both readings specify group isomorphisms.",
+      "reviewer": "site-review-OciSebNKJSEnk9LMKT4oWx6okhwoqyF4L2NFfZ__MPs",
+      "scope": "This is Question Four on page sixteen. A result that excludes a group from every rack realization cannot furnish its required rack witness.",
+      "source_statement": "Section Four of the first preprint asks whether a group is the automorphism group of a rack without being the automorphism group of any quandle."
+    },
+    "dependencies": "The target uses Mathlib for the rack, quandle, permutation subgroup and group isomorphism types. It defines the relevant full automorphism group locally.",
+    "domains": "The group and both carriers range through a shared, universe-polymorphic Lean Type. There are no finite cardinality restrictions within that universe.",
+    "nonvacuity": "Every quandle can be regarded as a rack on the same carrier with the same full group. A separating group requires a rack realization and exclusion of all quandle realizations.",
+    "preparer": "site-publication-97ef482973ff68020b6d6f92ee8f54f1033eab68",
+    "reviewer": "site-review-OciSebNKJSEnk9LMKT4oWx6okhwoqyF4L2NFfZ__MPs",
+    "source_sha256": "e5ec46b517034eb4708eead403cef15167ba829443a3c73923cdc90e6850e860",
+    "target_digest": "4e15d15e38d27a7c61dd74cf2895c25a456c82da37db7f489daaeb2cf8d8a3e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gigel Militaru"
+    ],
+    "locator": "Section Four, page sixteen, Question Four",
+    "path": "README.md",
+    "prior_credit": "Gigel Militaru posed the question in the first version of Which groups are automorphism groups of racks? Section One of the same paper gives the definitions used here.",
+    "revision": "97ef482973ff68020b6d6f92ee8f54f1033eab68",
+    "sha256": "e5ec46b517034eb4708eead403cef15167ba829443a3c73923cdc90e6850e860"
+  },
+  "source_digest": "e5ec46b517034eb4708eead403cef15167ba829443a3c73923cdc90e6850e860",
+  "sources": {
+    "README.md": {
+      "sha256": "e5ec46b517034eb4708eead403cef15167ba829443a3c73923cdc90e6850e860"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Carrier := Type*\n  let fullAut (X : Carrier) (shelfStructure : Shelf X) : Subgroup (Equiv.Perm X) :=\n    letI : Shelf X := shelfStructure\n    {\n      carrier := { f | ∀ x y, f (Shelf.act x y) = Shelf.act (f x) (f y) }\n      one_mem' := fun _ _ => rfl\n      mul_mem' {f g} hf hg := fun x y => by\n        change f (g (Shelf.act x y)) = Shelf.act (f (g x)) (f (g y))\n        rw [show g (Shelf.act x y) = Shelf.act (g x) (g y) from hg x y,\n          show f (Shelf.act (g x) (g y)) = _ from hf (g x) (g y)]\n      inv_mem' {f} hf := fun x y => f.injective <| by\n        change f (f.symm (Shelf.act x y)) = f (Shelf.act (f.symm x) (f.symm y))\n        rw [hf, f.apply_symm_apply, f.apply_symm_apply, f.apply_symm_apply]\n    }\n  ∃ (G : Carrier) (groupStructure : Group G),\n    letI : Group G := groupStructure\n    (∃ (X : Carrier) (r : Rack X), Nonempty (G ≃* fullAut X r.toShelf)) ∧\n      (¬ ∃ (Y : Carrier) (q : Quandle Y), Nonempty (G ≃* fullAut Y q.toRack.toShelf))\n",
+    "state": "preparing",
+    "target_digest": "4e15d15e38d27a7c61dd74cf2895c25a456c82da37db7f489daaeb2cf8d8a3e0"
+  },
+  "target_id": "proposition"
+}
