@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite and infinite types occur in the chosen universe. Empty rack and quandle carriers also satisfy the operations vacuously and have a trivial automorphism group.",
+      "clause": "carrier-and-structures",
+      "conclusion": "A single group structure is used in both conjuncts, with a rack witness and a universal exclusion expressed by negating the quandle existential.",
+      "definitions": "The type named Carrier is a common universe-polymorphic Type. The explicit structure arguments quantify over every operation with the appropriate axioms on the chosen types.",
+      "dependencies": "The domains use Mathlib types and structures. The locally installed group instance supplies the multiplication for both group isomorphism statements.",
+      "hypotheses": "The proposition imposes the group, rack and quandle axioms. It adds no finiteness, centerlessness, simplicity or cardinality condition.",
+      "nonvacuity": "Groups and both kinds of structure exist, for example on a singleton. The quandle exclusion still requires a separate argument for the chosen group.",
+      "quantifiers": "The outer existential chooses a group carrier and its group structure. The inner binders range over a rack carrier with a rack structure and a quandle carrier with a quandle structure.",
+      "scope_and_credit": "Militaru asks Question Four without a finite, centerless or simple restriction. Section Four applies such restrictions explicitly in the preceding numbered questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rack binder permits arbitrary finite and infinite carriers in the common universe. Idempotent racks are also eligible as rack structures.",
+      "clause": "rack-axioms",
+      "conclusion": "The positive existential requires a rack on some carrier whose full group of operation-preserving permutations is isomorphic to the selected group.",
+      "definitions": "Militaru writes the acted-on element first. The paper operation with operands x and y is Shelf.act y x, so fixing the first Lean operand gives a paper right translation.",
+      "dependencies": "The rack laws come from Mathlib, and r.toShelf passes their underlying operation to the local full automorphism group definition.",
+      "hypotheses": "The candidate carrier is equipped with a Rack structure. The rack axioms give invertible translations and the inherited shelf identity gives right self-distributivity in the paper convention.",
+      "nonvacuity": "Trivial racks meet the rack axioms. Their availability does not discharge the separate obligation to exclude every quandle realization of the witness group.",
+      "quantifiers": "For every fixed right operand, the right translation is bijective. Right self-distributivity holds for all triples of rack elements.",
+      "scope_and_credit": "The definition and the right self-distributive law are stated by Militaru on page four in Section One at Equation One dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes trivial quandles and the empty carrier. The singleton quandle already ensures that the trivial group cannot witness the separation.",
+      "clause": "quandle-idempotence",
+      "conclusion": "Every quandle automorphism group in the chosen universe is excluded from being isomorphic to the same group selected for the rack realization.",
+      "definitions": "A quandle has the rack axioms together with idempotence for the same binary operation. Its underlying shelf comes from the coerced rack structure.",
+      "dependencies": "Mathlib provides Quandle and its rack and shelf projections. Those projections retain the operation passed to the same local automorphism group construction.",
+      "hypotheses": "Each excluded realization would need an actual Quandle structure and a group isomorphism to its full automorphism group. The carrier may be infinite.",
+      "nonvacuity": "The excluded class is inhabited since the trivial operation on a singleton yields a quandle with a trivial full automorphism group.",
+      "quantifiers": "The negated existential ranges over every quandle carrier and every quandle structure on that carrier. Idempotence holds for each element of a quandle.",
+      "scope_and_credit": "The idempotence condition is from page five of Militaru’s Section One. The exclusion of all quandle realizations is the second part of his Question Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On an empty or singleton carrier the permutation group is trivial. The same predicate and the same closure statements apply in those cases.",
+      "clause": "full-automorphism-group",
+      "conclusion": "The identity, composition and inversion fields close the predicate under the group operations. The resulting subgroup represents the full automorphism group.",
+      "definitions": "Equiv.Perm supplies bijections with composition. The carrier predicate selects precisely the bijections preserving the operation of the explicit shelf instance.",
+      "dependencies": "The construction uses the Mathlib permutation and subgroup types. Inversion uses injectivity of the permutation and its inverse identities.",
+      "hypotheses": "A shelf structure supplies the operation for each use of fullAut. The permutation itself is already bijective and only operation preservation needs to be imposed.",
+      "nonvacuity": "The identity permutation preserves the operation on every carrier, so the automorphism group is defined and inhabited for every candidate structure.",
+      "quantifiers": "The subgroup takes every permutation of the carrier and tests preservation on every ordered pair of carrier elements.",
+      "scope_and_credit": "Militaru defines the subgroup of operation-preserving bijections on page four. Equation One dot Two gives its equivalent characterization using right translations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An idempotent rack cannot itself witness the separation because its own operation gives a quandle with the same full automorphism group. The exclusion also covers different quandle carriers.",
+      "clause": "same-group-separation",
+      "conclusion": "The registered proposition is the affirmative existence assertion in Question Four. It requires both a rack realization and absence of any quandle realization for that group.",
+      "definitions": "Nonempty of a multiplicative equivalence expresses existence of a group isomorphism to the full group of permutations preserving the relevant operation.",
+      "dependencies": "Both conjuncts use the same local fullAut construction, and the dependency on the chosen group is fixed before either realization is considered.",
+      "hypotheses": "The positive realization uses the axioms of a rack and the negative realization ranges over quandles. No further group condition is assumed.",
+      "nonvacuity": "Forgetting quandle idempotence gives a rack without changing its automorphisms. The proposition asks whether some rack realization lies strictly outside that class of groups.",
+      "quantifiers": "The existential group and its structure bind both conjuncts. The rack conjunct has an existential witness and the negation excludes every possible quandle witness.",
+      "scope_and_credit": "Question Four is Gigel Militaru’s independently numbered question on page sixteen of the first preprint. The fixed Trureturing result concerns the preceding Question Two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "76aca25eadd8a41c09b77ed499aa57ae6e8ecffc3eafbfc9707ece1094a28703",
+  "repository": "lean4human/L4H-20261211-231703-EB59-RackAutomorphismGroupWithNoQuandleRealization",
+  "reviewer_operation": "site-review-OciSebNKJSEnk9LMKT4oWx6okhwoqyF4L2NFfZ__MPs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen question captures the full, independently numbered Question Four on page sixteen. The manuscript specifies unrestricted carrier cardinalities, the rack and quandle axioms on pages four and five, the full operation-preserving automorphism group under composition and realization up to group isomorphism. The Lean proposition chooses one group structure, supplies a rack realization and excludes all quandle realizations of that same group in the common universe. The question assumes neither finite carriers nor trivial group center.",
+  "source_digest": "e5ec46b517034eb4708eead403cef15167ba829443a3c73923cdc90e6850e860",
+  "target_id": "proposition"
+}

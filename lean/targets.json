@@ -24,6 +24,30 @@
           "value": "此问允许两类结构使用任意载体，询问可实现为 rack 全自同构群的群类是否真包含可实现为 quandle 全自同构群的群类。"
         }
       },
+      "review": {
+        "boundary_cases": "The singleton quandle provides a realization of the trivial group. An empty carrier yields the same trivial automorphism group and cannot yield a group witnessing separation.",
+        "correspondence": {
+          "conclusion": "The rack realization and the quandle exclusion hold for one group with one group structure. The target registers the affirmative existence question.",
+          "correspondence": "Lean reverses the operands of the right operation when it uses Shelf.act. Explicit structure binders and the operation-preserving permutation subgroup give the realization and exclusion in the paper.",
+          "definitions": "Pages four and five define racks by bijective right translations and right self-distributivity, and define quandles by adding idempotence. The automorphism group consists of all operation-preserving bijections.",
+          "hypotheses": "The witness may be any group, and the structures are quantified without a finiteness or trivial-center condition. Both readings specify group isomorphisms.",
+          "reviewer": "site-review-OciSebNKJSEnk9LMKT4oWx6okhwoqyF4L2NFfZ__MPs",
+          "scope": "This is Question Four on page sixteen. A result that excludes a group from every rack realization cannot furnish its required rack witness.",
+          "source_statement": "Section Four of the first preprint asks whether a group is the automorphism group of a rack without being the automorphism group of any quandle."
+        },
+        "dependencies": "The target uses Mathlib for the rack, quandle, permutation subgroup and group isomorphism types. It defines the relevant full automorphism group locally.",
+        "domains": "The group and both carriers range through a shared, universe-polymorphic Lean Type. There are no finite cardinality restrictions within that universe.",
+        "evidence": {
+          "audit_sha256": "0aa81fa47fdc3a5170424847cf32897cfc236f12b494106863b8e7f858155244",
+          "owner_pull_request": 1,
+          "proposal_sha256": "76aca25eadd8a41c09b77ed499aa57ae6e8ecffc3eafbfc9707ece1094a28703"
+        },
+        "nonvacuity": "Every quandle can be regarded as a rack on the same carrier with the same full group. A separating group requires a rack realization and exclusion of all quandle realizations.",
+        "preparer": "site-publication-97ef482973ff68020b6d6f92ee8f54f1033eab68",
+        "reviewer": "site-review-OciSebNKJSEnk9LMKT4oWx6okhwoqyF4L2NFfZ__MPs",
+        "source_sha256": "e5ec46b517034eb4708eead403cef15167ba829443a3c73923cdc90e6850e860",
+        "target_digest": "4e15d15e38d27a7c61dd74cf2895c25a456c82da37db7f489daaeb2cf8d8a3e0"
+      },
       "source": {
         "authors": [
           "Gigel Militaru"
@@ -34,7 +58,7 @@
         "revision": "97ef482973ff68020b6d6f92ee8f54f1033eab68",
         "sha256": "e5ec46b517034eb4708eead403cef15167ba829443a3c73923cdc90e6850e860"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4e15d15e38d27a7c61dd74cf2895c25a456c82da37db7f489daaeb2cf8d8a3e0"
     }
   }
